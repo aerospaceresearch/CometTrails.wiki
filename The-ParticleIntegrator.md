@@ -1,0 +1,1 @@
+The ParticleIntegrator is a command line tool to simulate the motion of interplanetary particles in the solar system. Using the positions of the planets (via spice) and an initial position vector, velocity vector and point in time of a particle as inputs, it numerically simulates where this particle will travel.
