@@ -3,7 +3,7 @@
 
 ***
 
-**Particle Integrator**
+**[[Particle Integrator|The ParticleIntegrator]]**
 
 Compiling on
 
