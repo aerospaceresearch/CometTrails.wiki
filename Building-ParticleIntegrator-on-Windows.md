@@ -1,4 +1,3 @@
-
 <ul>
 	<li>
 		<strong>Install <i>Visual Studio 2013</i></strong> or <i>Visual Studio Express</i> and a corresponding compiler for x64-platforms 
