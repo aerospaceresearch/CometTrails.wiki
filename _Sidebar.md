@@ -7,5 +7,5 @@
 
 Compiling on
 
-* [[Linux|Compiling ParticleIntegrator on Linux]]
-* [[Windows|Compiling ParticleIntegrator on Windows]]
+* [[Linux|Building ParticleIntegrator on Linux]]
+* [[Windows|Building ParticleIntegrator on Windows]]
