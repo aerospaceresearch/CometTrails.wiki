@@ -1,3 +1,5 @@
+### Basic Build instructions
+
 <ul>
 	<li>
 		<strong>Install <i>Visual Studio 2013</i></strong> or <i>Visual Studio Express</i> and a corresponding compiler for x64-platforms 
@@ -37,3 +39,24 @@
 		for example at <code>.../CometTrails/Particle_Integrator/Code/CMake/Release/PIntegrator.exe</code>.
 	</li>
 </ul>
+
+### Optional: Statically linked libraries
+
+With the setup above, a few Microsoft libraries are linked dynamically. This means that on computers where _Microsoft Visual Studio 2013_ is not installed (and neither are the [[Visual C++ Redistributable Packages for Visual Studio 2013|http://www.microsoft.com/en-us/download/details.aspx?id=40784]]), the program will only run if you include a few dlls in the application folder. Those are:
+
+- <code>msvcp120.dll</code>
+- <code>msvcr120.dll</code>
+- <code>vcomp120.dll</code>
+
+This should not be a problem, but if you want to avoid including these or installing the Redistributable Packages, you can also use statically linked libraries. To do this, activate the <code>LinkStatic</code>-Option in the CMake configuration. Additionally, you also need to re-built the spice libraries (before building your main project) and also use static linking there, otherwise, your build process will fail due to non-matching library behaviour.
+
+To re-built cspice with statically linked libraries (and be able to use the CMake-option LinkStatic), do the following:
+
+- go to <code>ParticleIntegrator/Coe/cspice(64 or 32)/src/cspice/mkproduct.bat</code>
+- replace both occurences of "<code>set cl= /c</code>" with "<code>set cl= /c **/MT**</code>".
+- go to <code>ParticleIntegrator/Coe/cspice(64 or 32)/src/csupport/mkproduct.bat</code>
+- replace one occurence of "<code>set cl= /c</code>" with "<code>set cl= /c **/MT**</code>".
+- open the _VS2013 x64 Native Tools Command Prompt_ (or the _VS2013 x86_ one if you are building a 32bit application)
+- run <code>ParticleIntegrator/Coe/cspice(64 or 32)/makeall.bat</code>
+
+This will take some time. Afterwards, the files in /lib/ should have been replaced and building the main project should work.
