@@ -1,10 +1,119 @@
-## simulation
 
-### BODYS_ID
+## particles
+
+#### FIRST_PARTICLE_NUMBER
+
+**Description**
+
+Number of the first particle in the particle file.
 
 **Example**
 
-    BODYS_ID	=10 5 6 7 8 3 2 4 1
+    FIRST_PARTICLE_NUMBER = 1
+ 
+#### PARTICLE_INPUT_FILE_NAME
+
+**Description**
+
+Name of the particle file in the INPUT folder, e.g. "particle_input_file". (no ".txt" needed)
+ 
+**Example**
+
+    PARTICLE_INPUT_FILE_NAME = workunit_1000095_sepangle4_vel1_mass1e-08_HOR_1
+ 
+#### PARTICLE_OUTPUT_FILE_NAME
+
+**Description**
+
+Name of the out put particle file. (Put something like "particle")
+Default is whatever PARTICLE_INPUT_FILE_NAME is. Particle number will be appended.
+
+**Example**
+
+    PARTICLE_OUTPUT_FILE_NAME = particle
+ 
+#### PARTICLE_MASS
+
+**Description**
+
+Mass of the particles in kg. (e.g. "1e-06").
+Default is 0. In this case solar pressure is unaccounted for in the simulation.
+
+**Example**
+
+    PARTICLE_MASS	 = 1e-08
+ 
+#### PARTICLE_DENSITY
+
+**Description**
+
+Density of the particles in kg.m-3. (e.g. "1000").
+Default is 1000.
+
+**Example**
+
+    PARTICLE_DENSITY	 = 1000.000000
+ 
+#### Q_PR
+
+**Description**
+
+Mie scattering coefficient of a particle.
+Default is 1.
+
+**Example**
+
+    Q_PR = 1.0
+
+
+## simulation
+
+#### ALGORITHM
+
+**Description**
+
+Algorithm used for integration. Available: RK4 (default), RK76
+
+**Example**
+
+    ALGORITHM = RK76
+ 
+#### FINAL_TIME
+
+**Description**
+
+Date the simulation will end. The string needs to be compatible with SPICE, e.g. "1 JAN 2000".
+ 
+**Example**
+
+    FINAL_TIME = 1 JAN 2100
+ 
+#### START_TIME_SAVE
+
+**Description**
+
+Date the saving of the particles will commence. The string needs to be compatible with SPICE, e.g. "1 JAN 2000". If this is zero, every state is saved. 
+ 
+**Example**
+
+    START_TIME_SAVE = 1 JAN 1950
+ 
+#### N_BODYS
+
+**Description**
+
+Number of heavy bodys which will be included in the simulation. (must be greater than 0)
+ 
+**Example**
+
+    N_BODYS = 9
+ 
+#### BODYS_ID
+
+**Description**
+
+Includes the NAIF IDs of the heavy bodys included in the simulation separated by spaces , e.g. "10 3 5". This example would be Sun(10) + Earth(3) + Jupiter(5).
+Sun(10) must always be set!
 
 **IDs**
 
@@ -21,3 +130,89 @@
 | 8    | Neptune barycenter |
 | 9    | Pluto barycenter |
 | 10   | Sun barycenter |
+
+**Example**
+
+    BODYS_ID = 10 5 6 7 8 3 2 4 1
+ 
+#### SAVE_NTH_MULTIPLIER
+
+**Description**
+
+Decrease this value if you want higher state density.
+Default is (DV_STEP^-1)*20.
+
+0. saves every 10nth state independently of the value of DV_STEP/E_TARGET.
+
+**RK4:**
+SAVE_NTH_MULTIPLIER sets the multiplier such that (DV_STEP^-1)*SAVE_NTH_MULTIPLIER describes which nth state is saved to the particle file.
+
+**RK76:**
+SAVE_NTH_MULTIPLIER sets the multiplier such that the number of steps that is saved is similar to the number that is saved when using RK4 with the same parameter, and is similar across values of E_TARGET.
+More precisely, SAVE_NTH_MULTIPLIER / 1.4e3 * 10^(3.6072 - 0.0746 * log10( E_TARGET )) describes which nth state is saved.
+
+**Example**
+
+    SAVE_NTH_MULTIPLIER = 10.0
+ 
+#### NUMBER_OF_THREADS
+
+**Description**
+
+Number of threads, in case you want to use more than 1 thread.
+Note that this parameter is NOT intended to be set if the application is running with BOINC.
+Default is 1.
+
+**Example**
+
+    NUMBER_OF_THREADS =1
+
+#### SAVE_AS_BINARY
+
+**Description**
+
+Defines whether or not the output files should be converted to binary format.
+ 
+**Example**
+
+    SAVE_AS_BINARY = 1
+
+#### SSB_CENTERED
+
+**Description**
+
+Centers bodies in the SSB instead of using actual positions through spice. 
+Default: 0
+
+**Example**
+
+    SSB_CENTERED = 0
+
+
+## Integrator-specific settings
+
+### rk4
+
+#### DV_STEP
+
+**Description**
+
+The Change of velocity allowed per step. Set this to "1e-3" for moderate accuracy or "1e-4" for good accuracy.
+
+**Example**
+
+    DV_STEP = 1e-3
+
+
+### rk76
+
+#### E_MIN
+
+**Description**
+
+The smallest error allowed per step, in 10^3 m. 
+Default is 1e-18.
+
+**Example**
+
+    E_TARGET = 1e-20
