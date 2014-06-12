@@ -1,3 +1,5 @@
+All settings for a simulation are defined in the <code>configuration.ini</code> file located in the <code>INPUT</code>-folder. Changes are applied at the beginning of running the executable, later changes have no effect.
+
 ## particles
 
 #### FIRST_PARTICLE_NUMBER
