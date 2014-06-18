@@ -217,3 +217,21 @@ Default is 1e-18.
 **Example**
 
     E_TARGET = 1e-20
+
+#### IORDER
+
+**Description**
+
+Defines the order of the interpolation of body positions. Default and recommended is 5, 2 works well if a particle doesn't come close to any planet.
+
+**Valid values**
+
+|Value | Algorithm |
+|------|-----------|
+|0     | No interpolation |
+|2     | Second order interpolation using three positions |
+|5     | Fifth order interpolation using three positions and three speeds |
+
+**Example**
+
+    IORDER = 5
