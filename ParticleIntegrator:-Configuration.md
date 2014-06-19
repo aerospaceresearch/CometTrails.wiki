@@ -14,13 +14,16 @@ All settings for a simulation are defined in the <code>configuration.ini</code> 
  * [[START_TIME_SAVE|ParticleIntegrator:-Configuration#start_time_save]]
  * [[N_BODYS|ParticleIntegrator:-Configuration#n_bodys]]
  * [[BODYS_ID|ParticleIntegrator:-Configuration#bodys_id]]
- * [[SAVE_NTH_MULTIPLIER|ParticleIntegrator:-Configuration#save_nth_multiplier]]
  * [[NUMBER_OF_THREADS|ParticleIntegrator:-Configuration#number_of_threads]]
- * [[SAVE_AS_BINARY|ParticleIntegrator:-Configuration#save_as_binary]]
  * [[SSB_CENTERED|ParticleIntegrator:-Configuration#ssb_centered]]
  * [[ENDONTIME|ParticleIntegrator:-Configuration#endontime]]
+* **[[saving|ParticleIntegrator:-Configuration#saving]]**
+ * [[SAVE_AS_BINARY|ParticleIntegrator:-Configuration#save_as_binary]]
+ * [[SAVE_NTH_MULTIPLIER|ParticleIntegrator:-Configuration#save_nth_multiplier]]
+ * [[ENCOUNTER_SLOPE|ParticleIntegrator:-Configuration#encounter_slope]]
+ * [[ENCOUNTER_MAX|ParticleIntegrator:-Configuration#encounter_max]]
 
-Integrator-specific settings
+**Integrator-specific settings**
 
 * **[[rk4|ParticleIntegrator:-Configuration#rk4]]**
  * [[DV_STEP|ParticleIntegrator:-Configuration#dv_step]]
@@ -171,26 +174,6 @@ Sun(10) must always be set!
 
     BODYS_ID = 10 5 6 7 8 3 2 4 1
  
-#### SAVE_NTH_MULTIPLIER
-
-**Description**
-
-Decrease this value if you want higher state density.
-Default is (DV_STEP^-1)*20.
-
-`0.` saves every 10nth state independently of the value of DV_STEP/E_TARGET.
-
-**RK4:**
-SAVE_NTH_MULTIPLIER sets the multiplier such that (DV_STEP^-1)*SAVE_NTH_MULTIPLIER describes which nth state is saved to the particle file.
-
-**RK76:**
-SAVE_NTH_MULTIPLIER sets the multiplier such that the number of steps that is saved is similar to the number that is saved when using RK4 with the same parameter, and is similar across values of E_TARGET.
-More precisely, SAVE_NTH_MULTIPLIER / 1.4e3 * 10^(3.6072 - 0.0746 * log10( E_TARGET )) describes which nth state is saved.
-
-**Example**
-
-    SAVE_NTH_MULTIPLIER = 10.0
- 
 #### NUMBER_OF_THREADS
 
 **Description**
@@ -202,16 +185,6 @@ Default is 1.
 **Example**
 
     NUMBER_OF_THREADS =1
-
-#### SAVE_AS_BINARY
-
-**Description**
-
-Defines whether or not the output files should be converted to binary format.
- 
-**Example**
-
-    SAVE_AS_BINARY = 1
 
 #### SSB_CENTERED
 
@@ -233,6 +206,59 @@ Reduces the duration of the last integration step to make it end exactly on the 
 **Example**
 
     ENDONTIME = 0
+
+
+## saving
+
+#### SAVE_AS_BINARY
+
+**Description**
+
+Defines whether or not the output files should be converted to binary format.
+ 
+**Example**
+
+    SAVE_AS_BINARY = 1
+
+#### SAVE_NTH_MULTIPLIER
+
+**Description**
+
+Decrease this value if you want higher state density.
+Default is (DV_STEP^-1)*20.
+
+`0.` saves every 10nth state independently of the value of DV_STEP/E_TARGET.
+
+**RK4:**
+SAVE_NTH_MULTIPLIER sets the multiplier such that (DV_STEP^-1)*SAVE_NTH_MULTIPLIER describes which nth state is saved to the particle file.
+
+**RK76:**
+SAVE_NTH_MULTIPLIER sets the multiplier such that the number of steps that is saved is similar to the number that is saved when using RK4 with the same parameter, and is similar across values of E_TARGET.
+More precisely, SAVE_NTH_MULTIPLIER / 1.4e3 * 10^(3.6072 - 0.0746 * log10( E_TARGET )) describes which nth state is saved.
+
+**Example**
+
+    SAVE_NTH_MULTIPLIER = 10.0
+
+#### ENCOUNTER_SLOPE
+
+**Description**
+
+Saving increase at the point where solar acceleration = planetary acceleration. Default: 4
+ 
+**Example**
+
+    ENCOUNTER_SLOPE = 4
+
+#### ENCOUNTER_MAX
+
+**Description**
+
+Maximum increase in save rate allowed. Default: 40
+ 
+**Example**
+
+    ENCOUNTER_MAX = 40
 
 
 ## Integrator-specific settings
