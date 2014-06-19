@@ -1,5 +1,36 @@
 All settings for a simulation are defined in the <code>configuration.ini</code> file located in the <code>INPUT</code>-folder. Changes are applied at the beginning of running the executable, later changes have no effect.
 
+## List of Settings
+* **[[particles|ParticleIntegrator:-Configuration#particles]]**
+ * [[FIRST_PARTICLE_NUMBER|ParticleIntegrator:-Configuration#first_particle_number]]
+ * [[PARTICLE_INPUT_FILE_NAME|ParticleIntegrator:-Configuration#particle_input_file_name]]
+ * [[PARTICLE_OUTPUT_FILE_NAME|ParticleIntegrator:-Configuration#particle_output_file_name]]
+ * [[PARTICLE_MASS|ParticleIntegrator:-Configuration#particle_mass]]
+ * [[PARTICLE_DENSITY|ParticleIntegrator:-Configuration#particle_density]]
+ * [[Q_PR|ParticleIntegrator:-Configuration#q_pr]]
+* **[[simulation|ParticleIntegrator:-Configuration#simulation]]**
+ * [[ALGORITHM|ParticleIntegrator:-Configuration#algorithm]]
+ * [[FINAL_TIME|ParticleIntegrator:-Configuration#final_time]]
+ * [[START_TIME_SAVE|ParticleIntegrator:-Configuration#start_time_save]]
+ * [[N_BODYS|ParticleIntegrator:-Configuration#n_bodys]]
+ * [[BODYS_ID|ParticleIntegrator:-Configuration#bodys_id]]
+ * [[SAVE_NTH_MULTIPLIER|ParticleIntegrator:-Configuration#save_nth_multiplier]]
+ * [[NUMBER_OF_THREADS|ParticleIntegrator:-Configuration#number_of_threads]]
+ * [[SAVE_AS_BINARY|ParticleIntegrator:-Configuration#save_as_binary]]
+ * [[SSB_CENTERED|ParticleIntegrator:-Configuration#ssb_centered]]
+ * [[ENDONTIME|ParticleIntegrator:-Configuration#endontime]]
+
+Integrator-specific settings
+
+* **[[rk4|ParticleIntegrator:-Configuration#rk4]]**
+ * [[DV_STEP|ParticleIntegrator:-Configuration#dv_step]]
+* **[[rk76|ParticleIntegrator:-Configuration#rk76]]**
+ * [[E_MIN|ParticleIntegrator:-Configuration#e_min]]
+ * [[IORDER|ParticleIntegrator:-Configuration#iorder]]
+
+###############################
+
+
 ## particles
 
 #### FIRST_PARTICLE_NUMBER
