@@ -220,6 +220,16 @@ Default: 0
 
     SSB_CENTERED = 0
 
+#### ENDONTIME
+
+**Description**
+
+Reduces the duration of the last integration step to make it end exactly on the given end time. Default: 0
+
+**Example**
+
+    ENDONTIME = 0
+
 
 ## Integrator-specific settings
 
