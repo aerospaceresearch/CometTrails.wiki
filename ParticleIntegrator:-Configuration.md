@@ -33,6 +33,8 @@ Integrator-specific settings
 
 ## particles
 
+Settings in this section set parameters describing the particles that will be used for the simulation. 
+
 #### FIRST_PARTICLE_NUMBER
 
 **Description**
@@ -99,6 +101,8 @@ Default is 1.
 
 
 ## simulation
+
+Settings in this section define the parameters for the simulation itself. 
 
 #### ALGORITHM
 
@@ -191,7 +195,7 @@ More precisely, SAVE_NTH_MULTIPLIER / 1.4e3 * 10^(3.6072 - 0.0746 * log10( E_TAR
 
 **Description**
 
-Number of threads, in case you want to use more than 1 thread.
+Number of threads, in case you want to use more than 1 thread (using OpenMP).
 Note that this parameter is NOT intended to be set if the application is running with BOINC.
 Default is 1.
 
@@ -235,6 +239,8 @@ Reduces the duration of the last integration step to make it end exactly on the 
 
 ### rk4
 
+These settings are only relevant for one specific integrator and have no effect if a different integrator is set. 
+
 #### DV_STEP
 
 **Description**
@@ -252,12 +258,12 @@ The Change of velocity allowed per step. Set this to "1e-3" for moderate accurac
 
 **Description**
 
-The smallest error allowed per step, in 10^3 m. 
+The smallest error allowed per step, in 10^3 m. Settings around 1e-15 already produce very precise outputs, better accuracies than 1e-18 don't usually produce better results as the accuracy is then limited by other influences.
 Default is 1e-18.
 
 **Example**
 
-    E_TARGET = 1e-20
+    E_TARGET = 1e-15
 
 #### IORDER
 
