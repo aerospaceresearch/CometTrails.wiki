@@ -174,7 +174,7 @@ Sun(10) must always be set!
 Decrease this value if you want higher state density.
 Default is (DV_STEP^-1)*20.
 
-0. saves every 10nth state independently of the value of DV_STEP/E_TARGET.
+`0.` saves every 10nth state independently of the value of DV_STEP/E_TARGET.
 
 **RK4:**
 SAVE_NTH_MULTIPLIER sets the multiplier such that (DV_STEP^-1)*SAVE_NTH_MULTIPLIER describes which nth state is saved to the particle file.
