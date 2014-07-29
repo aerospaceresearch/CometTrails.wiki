@@ -5,7 +5,7 @@
 
 **[[ParticleIntegrator]]**
 
-Compiling on
+Compiling and Setup on
 
 * [[Linux|Building ParticleIntegrator on Linux]]
 * [[Windows|Building ParticleIntegrator on Windows]]
