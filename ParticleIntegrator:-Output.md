@@ -11,6 +11,8 @@ It contains the tab-separated states (position, speed, et) of the particle at se
 The binary output is one single file containing the information of all the input particles in 32 bit floating point format. The output file is always named <code>binary_output.ctwu</code> for easier handling on the Constellation platform.
 
 It contains information in the following order:
+
+A global header for the output file:
 * Number of the first particle
 * Number of the last particle
 * Particle mass
@@ -19,7 +21,7 @@ It contains information in the following order:
 * Ejection time of the first particle
 * Ejection time of the last particle
 
-Then, for each particle:
+Then, for each particle, a particle header:
 * empty
 * empty
 * empty
@@ -27,7 +29,8 @@ Then, for each particle:
 * Number of this particle
 * Multiplication factor
 * empty
-And repeating from here on
+
+Followed by the states saved for this particle (repeated for all the states that were saved):
 * x
 * y
 * z
@@ -35,3 +38,7 @@ And repeating from here on
 * vy
 * vz
 * et
+
+This binary output is generated from the text output at the end of the simulation of all particles, so don't be confused if the application starts text output files even tough it is set to binary output. This makes it easy to check the output while the application is running.
+
+The reason for the reduced accuracy of the binary output (float32 instead of float64) is a reduction in file size for saving a large number of particle states and particles. It also makes sending the files between clients and servers easier and faster.
