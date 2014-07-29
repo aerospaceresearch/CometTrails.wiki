@@ -13,3 +13,4 @@ Compiling on
 Usage
 
 * [[Configuration|ParticleIntegrator: Configuration]]
+* [[Input|ParticleIntegrator: Input]]
