@@ -6,3 +6,5 @@ Forces and effects that are taken into account during this simulation include:
 * Solar wind drag
 * Poynting-Roberston drag
 * Effects of general relativity (Sun only)
+
+The application is optimized for running on the Constellation distributed computing platform. It can therefore resume after being interrupted and can run on Linux and Windows platforms without any additional libraries.
