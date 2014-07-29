@@ -1,5 +1,7 @@
 All settings for a simulation are defined in the <code>configuration.ini</code> file located in the <code>INPUT</code>-folder. Changes are applied at the beginning of running the executable, later changes have no effect.
 
+**Note:** A good example for a configuration can always be found [in the Test folder of the repository](https://github.com/aerospaceresearch/CometTrails/blob/master/Particle_Integrator/Test/INPUT/configuration.ini).
+
 ## List of Settings
 * **[[particles|ParticleIntegrator:-Configuration#particles]]**
  * [[FIRST_PARTICLE_NUMBER|ParticleIntegrator:-Configuration#first_particle_number]]
