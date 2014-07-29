@@ -1,0 +1,4 @@
+The application is written in the C90 C programming language standard using some features of C99 that are supported in Visual Studio 12, namely in-code variable declaration and the simplified single-line comment syntax. 
+The [Allman indent style](https://en.wikipedia.org/wiki/Indent_style#Allman_style) is used for all sections written in C.
+
+Definitions and conditions within the main section of the code for cross-platform compatibility are avoided and these definitions are moved to the top of SourceCode.c whenever possible. Features that some users may choose to not use should have an option in the configuration, while features that make sense for most or all users to use can have a CMake option to be disabled during compilation, especially if they are still experimental. The default CMake flag should represent the setup that is used on Constellation (at least in master).
