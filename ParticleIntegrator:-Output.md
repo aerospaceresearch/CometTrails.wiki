@@ -1,0 +1,37 @@
+The type of output (text or binary) can be chosen in the [[configuration|ParticleIntegrator: Configuration]] file.
+
+## Text output
+
+Text output consists of a number of text files, one per computed particle, that are located in the <code>OUTPUT</code> directory. Each text file, by default, has the filename of the input file with an added number for the particle number at the end (e.g. <code>particleinputname_#42.txt</code>).
+
+It contains the tab-separated states (position, speed, et) of the particle at several points in time. The number of saved states, as well as the starting time from which the states are saved, can be controlled in the configuration.
+
+## Binary output
+
+The binary output is one single file containing the information of all the input particles in 32 bit floating point format. The output file is always named <code>binary_output.ctwu</code> for easier handling on the Constellation platform.
+
+It contains information in the following order:
+* Number of the first particle
+* Number of the last particle
+* Particle mass
+* Particle density
+* Beta
+* Ejection time of the first particle
+* Ejection time of the last particle
+
+Then, for each particle:
+* empty
+* empty
+* empty
+* empty
+* Number of this particle
+* Multiplication factor
+* empty
+And repeating from here on
+* x
+* y
+* z
+* vx
+* vy
+* vz
+* et
