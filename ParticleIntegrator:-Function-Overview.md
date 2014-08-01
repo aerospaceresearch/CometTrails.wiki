@@ -254,3 +254,163 @@ The similarity of this layout to the layout of the RK4 method is intentional and
 
 **In file:**
 Integrators/RungeKutta76.h
+
+## get_body_state
+
+**Returns:** void (nothing)
+
+**Arguments:** 
+* configuration_values *config_data: All configuration values
+* int body_index: Index of the body in the list of bodies given in the configuration
+* SpiceDouble *time: Time for which the state vector is supposed to be returned
+* SpiceDouble **body_state_vector[]: Array pointer to place the results in
+
+**What it does:**
+This function decides, based on configuration settings, whether it has to return:
+* [0 0 0] as the position vector of the SSB
+* [0 0 0 0 0 0] as the position and velocity vector of the SSB
+* The position vector of the body through spice (spkezp_c)
+* The position and velocity vector of the body through spice (spkezr_c)
+
+**Function calls:**
+* _spkezp_c(config_data->body_int[body_index], *time, "ECLIPJ2000", "NONE", 0, (*body_state_vector)[body_index], &lt)_
+* _spkezr_c(config_data->body_char[body_index], *time, "ECLIPJ2000", "NONE", "0", (*body_state_vector)[body_index], &lt)_
+
+**In file:**
+Integrators/IntegEnv.h
+
+## calc_accel
+
+**Returns:** void (nothing)
+
+**Arguments:** 
+* configuration_values *config_data: All configuration values
+* SpiceDouble dir_SSB[]: The position vector of the solar system barycenter from the position of the particle
+* SpiceDouble **body_state[]: The array containing all the body states
+* SpiceDouble *accel: Vector pointer to return the acceleration in
+* SpiceDouble *Vel: Velocity vector of the particle relativ to the SSB (actually, relative to the Sun would be more accurate)
+* SpiceDouble dt: Time difference since the *Vel value was calculated for some interpolation
+
+**What it does:**
+This function returns the acceleration of the particle under the circumstances given through the input arguments:
+
+* Acceleration based on Newtonian gravity
+* Is it an encounter?
+* For the Sun only:
+ * Estimate a current speed relative to the Sun (to the SSB, see above)
+ * Calculate acceleration through radiation pressure, Poynting-Robertson drag and solar wind drag
+ * Calculate acceleration through the effects of general relativity
+
+**In file:**
+Integrators/IntegEnv.h
+
+## calc_save_factor
+
+**Returns:** int
+* 0: Success
+* 1: No Sun
+
+**Arguments:** 
+See calc_accel above.
+
+**What it does:**
+This function calculates the acceleration of the particle under the circumstances given through the input arguments, just like calc_accel does. However, it does this only for the Sun. It then calculate a multiplier with a value range from 1 (no change) to e_save_max (a lot of change) that defines how many more states should be saved right now based on how big the difference is between the acceleration solely based on the Sun compared to the actual acceleration.
+
+This makes sure that more steps are saved if a planet is close to the particle and has a significant influence on the orbit of the particle. This helps if the data processing uses kepler orbits for interpolation, in which planetary perturbations are not represented at all and therefore interpolated badly.
+
+The return value is _config_data->step_multiplier_.
+
+**In file:**
+Integrators/IntegEnv.h
+
+## printpdata
+
+**Returns:** int
+* 0: Success
+* 1: Result is not a number and will not be saved
+
+**Arguments:** 
+* FILE *statefile: File to save the result in
+* SpiceDouble *nstate: State to save
+
+**What it does:**
+* Check if any part of the state is not a number.
+* Print the state to the file if that's not the case.
+
+The check is needed to make sure that any external tool can read the state file afterwards even if it doesn't handel NANs very well. An error message is printed in such a case.
+
+**In file:**
+Integrators/IntegEnv.h
+
+## calc_pInfo
+
+**Returns:** int
+* 0: Success
+
+**Arguments:** 
+* configuration_values *config_data: All the configuration values
+
+**What it does:**
+This function calculates the part of the Poynting-Robertson drag equation that is constant for one particle across time to make sure that this is only calculated once.
+
+It also calculates the beta value for the particle.
+
+Return values: _config_data->beta_, _config_data->betaGM_, _config_data->particle_radius_
+
+**In file:**
+Integrators/IntegEnv.h
+
+## interp_body_states_malloc
+
+**Returns:** int
+* 0: Success
+
+**Arguments:** 
+* configuration_values *config_data: All the configuration values
+* SpiceDouble **(*body_c)[6]: Body state coefficient vector
+
+**What it does:**
+This function figures out how large the body state interpolation array has to be (based on the interpoltion order that was chosen) and allocates a corresponding amount of memory.
+
+**In file:**
+Integrators/IntegEnv.h
+
+## interp_body_states_free
+
+This frees up all the memory that interp_body_states_malloc has allocated.
+
+## interp_body_states
+
+**Returns:** int
+* 0: Success
+* 2: No interpolation performed (either none was asked for or the order is not supported)
+
+**Arguments:** 
+* configuration_values *config_data: All the configuration values
+* SpiceDouble **(*body)[9]: The body states, of which some have to be filled and others are taken as input
+* SpiceDouble **(*body_c)[6]: The body interpolation coefficient pointer(s) to fill
+* SpiceDouble dtime[9]: The time intervals to use for the interpolation
+* dtimepowers *dtp: Values from dtime, with a few power computations done to them (see function below)
+* SpiceDouble h: Total time difference of this interpolation step
+* int j: body index
+
+**What it does:**
+This function performs a second order or fifth order interpolation of the given body states. The formulae are a straightforward written-out linear equation solver. The sigma (sig) variables store values that need to be computed twice to save time.
+
+**In file:**
+Integrators/IntegEnv.h
+
+## precompute_dtime_powers
+
+**Returns:** void (nothing)
+
+**Arguments:** 
+* configuration_values *config_data: All the configuration values
+* dtimepowers *dtp: Pointer to return the values in
+* SpiceDouble dtime[9]: Time intervals to work with
+
+**What it does:**
+This function computes a few powers to dtime[1], dtime[8] and the difference between those values. Those are needed in the equations of the fifth-order interpolation.
+
+**In file:**
+Integrators/IntegEnv.h
