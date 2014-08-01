@@ -3,7 +3,7 @@
 
 ***
 
-**[[ParticleIntegrator]]**
+**[[Particle Integrator|ParticleIntegrator]]**
 
 Building on
 
