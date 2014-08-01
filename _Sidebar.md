@@ -5,13 +5,14 @@
 
 **[[ParticleIntegrator]]**
 
-Compiling and Setup on
+Building on
 
 * [[Linux|Building ParticleIntegrator on Linux]]
 * [[Windows|Building ParticleIntegrator on Windows]]
 
 Usage
 
+* [[Setup|ParticleIntegrator: Setup]]
 * [[Configuration|ParticleIntegrator: Configuration]]
 * [[Input|ParticleIntegrator: Input]]
 * [[Output|ParticleIntegrator: Output]]
