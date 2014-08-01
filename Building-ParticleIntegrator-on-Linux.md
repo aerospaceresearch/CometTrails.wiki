@@ -1,3 +1,5 @@
+This is a list of steps required to set up a build environment for the Particle Integrator and build it. They require that you have a local copy of the sources stored locally.
+
 <ul>
 	<li>
 		<strong>Install the required packages.</strong> They are: build-essential, cmake
