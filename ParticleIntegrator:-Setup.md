@@ -9,6 +9,6 @@
  * `spk/planets/de430.bsp`
  * `pck/de-403-masses.tpc`
 
-5. Change the configuration and the input as desired.
+5. Change the [[configuration|ParticleIntegrator: Configuration]] and the [[input|ParticleIntegrator: Input]] as desired.
 
 6. Run the executable, preferably from a command window.
