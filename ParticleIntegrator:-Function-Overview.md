@@ -67,7 +67,7 @@ SourceCode.c
 
 **Arguments:** 
 * char particle_path[]: Particle path to check
-* SpiceDouble *nstate: 
+* SpiceDouble *nstate: Used to return the latest state if necessary
 
 **What it does:**
 * Checks if the particle has already been processed but is incomplete (i.e. if there is more than one line in the result file)
