@@ -220,11 +220,11 @@ Integrators/RungeKutta4.h
  * Start saving if it's time
  * Perform step saving rate optimization (if enabled)
  * Do until the error is low enough
-  * End integration on time (reduce time step size) (if enabled)
-  * Calculate the intermediate time intervals
-  * Interpolate and get body positions for all necessary times
-  * Do the second to ninth integration step
-  * Calculate the error of the integration step
+  * &nbsp;&nbsp;&nbsp;End integration on time (reduce time step size) (if enabled)
+  * &nbsp;&nbsp;&nbsp;Calculate the intermediate time intervals
+  * &nbsp;&nbsp;&nbsp;Interpolate and get body positions for all necessary times
+  * &nbsp;&nbsp;&nbsp;Do the second to ninth integration step
+  * &nbsp;&nbsp;&nbsp;Calculate the error of the integration step
  * Update the resulting state vector of the particle
  * Save the state to the file if appropriate
 * Print last state to the file
