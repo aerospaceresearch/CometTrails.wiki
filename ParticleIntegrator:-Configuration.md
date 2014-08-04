@@ -24,6 +24,7 @@ All settings for a simulation are defined in the <code>configuration.ini</code> 
  * [[SAVE_NTH_MULTIPLIER|ParticleIntegrator:-Configuration#save_nth_multiplier]]
  * [[ENCOUNTER_SLOPE|ParticleIntegrator:-Configuration#encounter_slope]]
  * [[ENCOUNTER_MAX|ParticleIntegrator:-Configuration#encounter_max]]
+* **encounter**: This works and should be relatively straightforward to use, but it's not tested yet and may change. See the sample file mentioned above for the options that are available as of now.
 
 **Integrator-specific settings**
 
