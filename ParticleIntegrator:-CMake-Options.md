@@ -36,6 +36,8 @@ This, enabled by default, increases the number of steps that are saved when a pa
 
 This, disabled by default, should link all libraries statically. It only works if cspice is also compiled with this flag (which it isn't by default) and can be a bit tricky. The better option is always to ensure that you have the [Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-us/download/details.aspx?id=40784) are installed if you compile with VS 2013.
 
+See also: [[Statically linked libraries|Building-ParticleIntegrator-on-Windows#optional-statically-linked-libraries]]
+
 ### CHKMEMLEAK
 
 This just runs `_CrtDumpMemoryLeaks();` once at the end of the main functions and includes the libraries that are necessary. It's disabled by default.
