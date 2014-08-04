@@ -21,6 +21,18 @@ This **list of functions** should give an overview of what each function in the 
 * [[interp_body_states|ParticleIntegrator: Function Overview#interp_body_states]]
 * [[precompute_dtime_powers|ParticleIntegrator: Function Overview#precompute_dtime_powers]]
 
+## Where to Find the Most Important Code
+
+1. [[main|ParticleIntegrator: Function Overview#main]] is doing a lot of the file handling and calls the integrator functions.
+
+2. [[calc_accel|ParticleIntegrator: Function Overview#calc_accel]] is where all the [[physics|ParticleIntegrator: Physics]] happens.
+
+3. [[RungeKutta4|ParticleIntegrator: Function Overview#RungeKutta4]] and [[RungeKutta76|ParticleIntegrator: Function Overview#RungeKutta76]] are the integration functions and contain all the calls of [[calc_accel|ParticleIntegrator: Function Overview#calc_accel]]. They also contain most of the saving calls ([[printpdata|ParticleIntegrator: Function Overview#printpdata]]), only a few things are saved from main.
+
+4. [[convert_results_into_binary|ParticleIntegrator: Function Overview#convert_results_into_binary]] does what the name suggest and converts the finished results into a binary file to send it back to the Constellation server.
+
+5. [[read_configuration|ParticleIntegrator: Function Overview#read_configuration]] reads all the configuration. If you add a value to the configuration options, you have to make changes here, in the [[handler (static)|ParticleIntegrator: Function Overview#handler (static)]] and probably print it out at the beginning of the [[main|ParticleIntegrator: Function Overview#main]] function.
+
 ## Functions
 
 ### main
