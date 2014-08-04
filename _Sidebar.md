@@ -23,4 +23,4 @@ Code
 * [[Function overview|ParticleIntegrator: Function Overview]]
 * [[Units|ParticleIntegrator: Units]]
 * [[Physics|ParticleIntegrator: Physics]]
-* [[CMake Options|ParticleIntegrator: CMake Options]]
+* [[CMake options|ParticleIntegrator: CMake Options]]
