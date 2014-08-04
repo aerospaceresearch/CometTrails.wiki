@@ -19,3 +19,5 @@ This is a list of steps required to set up a build environment for the Particle 
 		By default (unless you tell CMake to place it elsewhere), it will be located at <code>.../CometTrails/Particle_Integrator/Code</code>.
 	</li>
 </ul>
+
+To adjust the setup before compilation, have a look at the [[CMake options|ParticleIntegrator: CMake Options]].
