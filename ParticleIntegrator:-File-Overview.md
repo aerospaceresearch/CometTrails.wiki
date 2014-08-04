@@ -1,6 +1,6 @@
 This should give you an overview of what files are located in the `Code` directory and where to find which part of the application if you want to change things.
 
-* **Serveral .md files throughout the directories** — These are mostly redundant to what you can find here int he wiki, but they help you place the right files in the right places and give a few helpful instructions.
+* **Serveral .md files throughout the directories** — These are mostly redundant to what you can find here in the wiki, but they help you place the right files in the right places and give a few helpful instructions.
 
 ## Code
 
