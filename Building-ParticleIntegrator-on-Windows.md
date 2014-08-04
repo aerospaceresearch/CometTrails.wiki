@@ -42,6 +42,8 @@ This is a list of steps required to set up a build environment for the Particle 
 	</li>
 </ul>
 
+To adjust the setup before compilation, have a look at the [[CMake options|ParticleIntegrator: CMake Options]].
+
 ### Optional: Statically linked libraries
 
 With the setup above, a few Microsoft libraries are linked dynamically. This means that on computers where _Microsoft Visual Studio 2013_ is not installed (and neither are the [[Visual C++ Redistributable Packages for Visual Studio 2013|http://www.microsoft.com/en-us/download/details.aspx?id=40784]]), the program will only run if you include a few dlls in the application folder. Those are:
