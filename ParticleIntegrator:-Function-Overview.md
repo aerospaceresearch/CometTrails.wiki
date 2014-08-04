@@ -1,6 +1,29 @@
-This list of functions should give an overview of what each function in the Particle Integrator code is doing and which arguments they take and return.
+This **list of functions** should give an overview of what each function in the Particle Integrator code is doing and which arguments they take and return.
 
-## main
+## Contents
+
+* [[main|ParticleIntegrator: Function Overview#main]]
+* [[particle_in_file|ParticleIntegrator: Function Overview#particle_in_file]]
+* [[particle_incomplete|ParticleIntegrator: Function Overview#particle_incomplete]]
+* [[handler (static)|ParticleIntegrator: Function Overview#handler (static)]]
+* [[read_configuration|ParticleIntegrator: Function Overview#read_configuration]]
+* [[convert_results_into_binary|ParticleIntegrator: Function Overview#convert_results_into_binary]]
+* [[printinfo|ParticleIntegrator: Function Overview#printinfo]]
+* [[RungeKutta4|ParticleIntegrator: Function Overview#RungeKutta4]]
+* [[RungeKutta76|ParticleIntegrator: Function Overview#RungeKutta76]]
+* [[get_body_state|ParticleIntegrator: Function Overview#get_body_state]]
+* [[calc_accel|ParticleIntegrator: Function Overview#calc_accel]]
+* [[calc_save_factor|ParticleIntegrator: Function Overview#calc_save_factor]]
+* [[printpdata|ParticleIntegrator: Function Overview#printpdata]]
+* [[calc_pInfo|ParticleIntegrator: Function Overview#calc_pInfo]]
+* [[interp_body_states_malloc|ParticleIntegrator: Function Overview#interp_body_states_malloc]]
+* [[interp_body_states_free|ParticleIntegrator: Function Overview#interp_body_states_free]]
+* [[interp_body_states|ParticleIntegrator: Function Overview#interp_body_states]]
+* [[precompute_dtime_powers|ParticleIntegrator: Function Overview#precompute_dtime_powers]]
+
+## Functions
+
+### main
 
 **Returns:** int
 * 0: Success
@@ -43,7 +66,7 @@ This list of functions should give an overview of what each function in the Part
 **In file:**
 SourceCode.c
 
-## particle_in_file
+### particle_in_file
 
 **Returns:** bool
 * true: Particle is in file
@@ -59,7 +82,7 @@ SourceCode.c
 **In file:**
 SourceCode.c
 
-## particle_incomplete
+### particle_incomplete
 
 **Returns:** bool
 * true: Particle computation is incomplete
@@ -78,7 +101,7 @@ SourceCode.c
 **In file:**
 SourceCode.c
 
-## handler (static)
+### handler (static)
 
 **Returns:** int
 * 0: Unknown section/name, error
@@ -97,7 +120,7 @@ SourceCode.c
 **In file:**
 SourceCode.c
 
-## read_configuration
+### read_configuration
 
 **Returns:** int
 * 0: Success
@@ -117,7 +140,7 @@ SourceCode.c
 **In file:**
 SourceCode.c
 
-## convert_results_into_binary
+### convert_results_into_binary
 
 **Returns:** int
 * 0: Success
@@ -142,7 +165,7 @@ SourceCode.c
 **In file:**
 SourceCode.c
 
-## printinfo
+### printinfo
 
 **Returns:** void (nothing)
 
@@ -158,7 +181,7 @@ none
 **In file:**
 SourceCode.c
 
-## RungeKutta4
+### RungeKutta4
 
 **Returns:** int
 * 0: Success
@@ -198,7 +221,7 @@ SourceCode.c
 **In file:**
 Integrators/RungeKutta4.h
 
-## RungeKutta76
+### RungeKutta76
 
 **Returns:** int
 * 0: Success
@@ -255,7 +278,7 @@ The similarity of this layout to the layout of the RK4 method is intentional and
 **In file:**
 Integrators/RungeKutta76.h
 
-## get_body_state
+### get_body_state
 
 **Returns:** void (nothing)
 
@@ -279,7 +302,7 @@ This function decides, based on configuration settings, whether it has to return
 **In file:**
 Integrators/IntegEnv.h
 
-## calc_accel
+### calc_accel
 
 **Returns:** void (nothing)
 
@@ -304,7 +327,7 @@ This function returns the acceleration of the particle under the circumstances g
 **In file:**
 Integrators/IntegEnv.h
 
-## calc_save_factor
+### calc_save_factor
 
 **Returns:** int
 * 0: Success
@@ -323,7 +346,7 @@ The return value is _config_data->step_multiplier_.
 **In file:**
 Integrators/IntegEnv.h
 
-## printpdata
+### printpdata
 
 **Returns:** int
 * 0: Success
@@ -342,7 +365,7 @@ The check is needed to make sure that any external tool can read the state file 
 **In file:**
 Integrators/IntegEnv.h
 
-## calc_pInfo
+### calc_pInfo
 
 **Returns:** int
 * 0: Success
@@ -360,7 +383,7 @@ Return values: _config_data->beta_, _config_data->betaGM_, _config_data->particl
 **In file:**
 Integrators/IntegEnv.h
 
-## interp_body_states_malloc
+### interp_body_states_malloc
 
 **Returns:** int
 * 0: Success
@@ -375,11 +398,11 @@ This function figures out how large the body state interpolation array has to be
 **In file:**
 Integrators/IntegEnv.h
 
-## interp_body_states_free
+### interp_body_states_free
 
 This frees up all the memory that interp_body_states_malloc has allocated.
 
-## interp_body_states
+### interp_body_states
 
 **Returns:** int
 * 0: Success
@@ -400,7 +423,7 @@ This function performs a second order or fifth order interpolation of the given 
 **In file:**
 Integrators/IntegEnv.h
 
-## precompute_dtime_powers
+### precompute_dtime_powers
 
 **Returns:** void (nothing)
 
