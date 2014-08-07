@@ -1,6 +1,6 @@
-Some settings are set not through the configuration but already before compilation and are therefore handled through CMake options. This has the benefit that the code can be optimized based on the options, for example if a certain effect like Poynting-Robertson drag is not needed and the formulae associated with that don't have to be computed at all.
+Some settings are handled through CMake options before compilation instead of being set by the configuration. This has the benefit that the code can be optimized based on the options. For example, if a certain effect like Poynting-Robertson drag is not needed, then the associated formulae do not need to be computed.
 
-All of these options are defined in `CMakeLists.txt` where all the other setup of the build environment is happening, too.
+All of these options are defined in `CMakeLists.txt` where all other setup of the build environment is performed.
 
 Here is a list and short explanation of the options available there:
 
@@ -16,28 +16,28 @@ This prints a summary of the integration steps and step sizes into the command w
 
 ### PRD
 
-This enables the simulation of the [[Poynting-Robertson Drag|ParticleIntegrator: Physics#Poynting-Robertson Drag]]. It's active by default since this effect can be significant.
+This enables the simulation of the [[Poynting-Robertson Drag|ParticleIntegrator: Physics#Poynting-Robertson Drag]]. It is active by default since this effect can be significant.
 
 ### SWD
 
-This enables the simulation of the [[solar wind drag|ParticleIntegrator: Physics#Solar Wind Drag]]. It's active by default since this effect can be significant and computing it takes almost no additional time if PRD is enabled.
+This enables the simulation of the [[solar wind drag|ParticleIntegrator: Physics#Solar Wind Drag]]. It is active by default since this effect can be significant and computing it takes almost no additional time if PRD is enabled.
 
 ### Relativity
 
-This enables the simulation of the [[effects of general relativity|ParticleIntegrator: Physics#Effects of General Relativity]]. It's active by default since this effect can be significant.
+This enables the simulation of the [[effects of general relativity|ParticleIntegrator: Physics#Effects of General Relativity]]. It is active by default since this effect can be significant.
 
 ### SaveRateOpt
 
-This, enabled by default, increases the number of steps that are saved when a particle comes close to a planet. This helps if the results are later interpolated using kepler orbits that ignore planets. More precise adjustments can be done through the configuration.
+This parameter, enabled by default, increases the number of steps that are saved when a particle comes close to a planet. This helps if the results are later interpolated using kepler orbits that ignore planets. More precise adjustments can be done through the configuration.
 
 ## Windows-only Options
 
 ### LinkStatic
 
-This, disabled by default, should link all libraries statically. It only works if cspice is also compiled with this flag (which it isn't by default) and can be a bit tricky. The better option is always to ensure that you have the [Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-us/download/details.aspx?id=40784) are installed if you compile with VS 2013.
+This, disabled by default, should link all libraries statically. It only works if cspice is also compiled with this flag (which it isn't by default) and can be a bit tricky. In most cases, rather than using this option, simply make sure that you have the [Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-us/download/details.aspx?id=40784) installed if you compile with VS 2013.
 
 See also: [[Statically linked libraries|Building-ParticleIntegrator-on-Windows#optional-statically-linked-libraries]]
 
 ### CHKMEMLEAK
 
-This just runs `_CrtDumpMemoryLeaks();` once at the end of the main functions and includes the libraries that are necessary. It's disabled by default.
+This just runs `_CrtDumpMemoryLeaks();` once at the end of the main functions and includes the libraries that are necessary. It is disabled by default.
