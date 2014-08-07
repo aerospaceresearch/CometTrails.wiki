@@ -6,7 +6,7 @@ Text output consists of a number of text files, one per computed particle, that 
 
 It contains the tab-separated states (position, speed, et) of the particle at several points in time. The number of saved states, as well as the starting time from which the states are saved, can be controlled in the configuration.
 
-### Benefits
+### Benefits of the text output
 
 * Higher precision
 * Easy to read on any system, with any text editor
@@ -44,11 +44,11 @@ Followed by the states saved for this particle (repeated for all the states that
 * vz
 * et
 
-This binary output is generated from the text output at the end of the simulation of all particles, so don't be confused if the application starts text output files even tough it is set to binary output. This makes it easy to check the output while the application is running.
+This binary output is generated from the text output at the end of the simulation of all particles, so don't be confused if the application starts producing text output files even though it is configured to give binary output. This makes it easy to check the output while the application is running.
 
 The reason for the reduced accuracy of the binary output (float32 instead of float64) is a reduction in file size for saving a large number of particle states and particles. It also makes sending the files between clients and servers easier and faster.
 
-### Benefits
+### Benefits of the binary output
 
 * Faster to transfer and read into tools like MATLAB
 * Smaller in file size
