@@ -20,13 +20,13 @@ This formula also includes the effect of:
 
 ### Poynting-Robertson Drag
 
-[Poynting-Robertson drag](https://en.wikipedia.org/wiki/Poynting%E2%80%93Robertson_effect) is a force on a particle caused by solar radiation in combination with a moving reference frame of the particle in relation to the radiation coming from the sun. It acts against the direction of motion of the particle and therefore reduces the orbital speed of the particle. Because it reduces the orbital energy of a particle constantly, it will eventually cause any particle to fall into the sun that is small and fast enough and has an orbit that is close enough to the sun for this force to cause a sufficiently significant acceleration.
+[Poynting-Robertson drag](https://en.wikipedia.org/wiki/Poynting%E2%80%93Robertson_effect) is a force on a particle caused by solar radiation in combination with a moving reference frame of the particle in relation to the radiation coming from the sun. It acts against the direction of motion of the particle and therefore reduces the orbital speed of the particle. Because it reduces the orbital energy of a particle constantly, it will theoretically eventually cause the particle to fall into the sun.
 
 See the section above for the formula that is implemented in the application.
 
 ### Solar Wind Drag
 
-Solar wind drag describes the resistance of actual particles emitted by the sun that slows down particles, particularly close to the Sun.
+Solar wind drag describes how the resistance of actual particles emitted by the sun can slow down dust particles, particularly close to the Sun.
 
 The resulting force on particles is similar to that resulting from PR drag. As described in Kehoe, Murray and Porco [see below, p. 3117], the effect of solar wind drag can therefore be approximated by increasing the factor of the influence of PR drag by 0.35.
 
