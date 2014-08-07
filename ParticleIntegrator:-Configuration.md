@@ -1,6 +1,6 @@
-All settings for a simulation are defined in the <code>configuration.ini</code> file located in the <code>INPUT</code>-folder. Changes are applied at the beginning of running the executable, later changes have no effect.
+All settings for a simulation are defined in the <code>configuration.ini</code> file located in the <code>INPUT</code>-folder. Changes are applied at the beginning of running the executable; later changes have no effect.
 
-**Note:** A good example for a configuration can always be found [in the Test folder of the repository](https://github.com/aerospaceresearch/CometTrails/blob/master/Particle_Integrator/Test/INPUT/configuration.ini).
+**Note:** A good example of the configuration can always be found [in the Test folder of the repository](https://github.com/aerospaceresearch/CometTrails/blob/master/Particle_Integrator/Test/INPUT/configuration.ini).
 
 ## List of Settings
 * **[[particles|ParticleIntegrator:-Configuration#particles]]**
@@ -39,7 +39,7 @@ All settings for a simulation are defined in the <code>configuration.ini</code> 
 
 ## particles
 
-Settings in this section set parameters describing the particles that will be used for the simulation. 
+This section describes how to set parameters that characterise the particles used for the simulation.
 
 #### FIRST_PARTICLE_NUMBER
 
@@ -65,8 +65,8 @@ Name of the particle file in the INPUT folder, e.g. "particle_input_file". (no "
 
 **Description**
 
-Name of the out put particle file. (Put something like "particle")
-Default is whatever PARTICLE_INPUT_FILE_NAME is. Particle number will be appended.
+Name of the output particle file. (Put something like "particle")
+Default is equal to PARTICLE_INPUT_FILE_NAME. The particle number will be appended.
 
 **Example**
 
@@ -108,7 +108,7 @@ Default is 1.
 
 ## simulation
 
-Settings in this section define the parameters for the simulation itself. 
+Settings in this section define parameters for the simulation itself. 
 
 #### ALGORITHM
 
@@ -134,7 +134,7 @@ Date the simulation will end. The string needs to be compatible with SPICE, e.g.
 
 **Description**
 
-Date the saving of the particles will commence. The string needs to be compatible with SPICE, e.g. "1 JAN 2000". If this is zero, every state is saved. 
+Date the saving of the particles will commence. The string needs to be compatible with SPICE, e.g. "1 JAN 2000". If this value is set to zero, states are saved throughout the entire simulation.
  
 **Example**
 
@@ -144,7 +144,7 @@ Date the saving of the particles will commence. The string needs to be compatibl
 
 **Description**
 
-Number of heavy bodys which will be included in the simulation. (must be greater than 0)
+Number of heavy bodies which will be included in the simulation. (must be greater than 0)
  
 **Example**
 
@@ -154,7 +154,7 @@ Number of heavy bodys which will be included in the simulation. (must be greater
 
 **Description**
 
-Includes the NAIF IDs of the heavy bodys included in the simulation separated by spaces , e.g. "10 3 5". This example would be Sun(10) + Earth(3) + Jupiter(5).
+Describes the NAIF IDs of the heavy bodies included in the simulation, separated by spaces. The input could, for example, look like this: "10 3 5". This example would represent Sun(10) + Earth(3) + Jupiter(5).
 Sun(10) must always be set!
 
 **IDs**
@@ -164,7 +164,7 @@ Sun(10) must always be set!
 | 0    | Solar system barycenter |
 | 1    | Mercury barycenter |
 | 2    | Venus barycenter |
-| 3    | Eearth Moon barycenter |
+| 3    | Earth Moon barycenter |
 | 4    | Mars barycenter |
 | 5    | Jupiter barycenter |
 | 6    | Saturn barycenter |
@@ -181,7 +181,7 @@ Sun(10) must always be set!
 
 **Description**
 
-Number of threads, in case you want to use more than 1 thread (using OpenMP).
+Number of threads - only required if you want to use more than 1 thread (using OpenMP).
 Note that this parameter is NOT intended to be set if the application is running with BOINC.
 Default is 1.
 
@@ -193,7 +193,7 @@ Default is 1.
 
 **Description**
 
-Centers bodies in the SSB instead of using actual positions through spice. 
+Centres bodies at the SSB instead of using actual positions through spice. 
 Default: 0
 
 **Example**
@@ -227,7 +227,7 @@ Defines whether or not the output files should be converted to binary format.
 
 **Description**
 
-Decrease this value if you want higher state density.
+Decrease this value to increase the number of saved states per integrator interval.
 Default is (DV_STEP^-1)*20.
 
 `0.` saves every 10nth state independently of the value of DV_STEP/E_TARGET.
@@ -246,8 +246,7 @@ More precisely, SAVE_NTH_MULTIPLIER / 1.4e3 * 10^(3.6072 - 0.0746 * log10( E_TAR
 #### ENCOUNTER_SLOPE
 
 **Description**
-
-Saving increase at the point where solar acceleration = planetary acceleration. Default: 4
+Defines the increase in the number of saved states that occurs at the points where solar acceleration = planetary acceleration. Default: 4
  
 **Example**
 
@@ -257,7 +256,7 @@ Saving increase at the point where solar acceleration = planetary acceleration. 
 
 **Description**
 
-Maximum increase in save rate allowed. Default: 40
+Maximum permitted increase in rate at which states are saved. Default: 40
  
 **Example**
 
@@ -266,15 +265,15 @@ Maximum increase in save rate allowed. Default: 40
 
 ## Integrator-specific settings
 
-### rk4
-
 These settings are only relevant for one specific integrator and have no effect if a different integrator is set. 
+
+### rk4
 
 #### DV_STEP
 
 **Description**
 
-The Change of velocity allowed per step. Set this to "1e-3" for moderate accuracy or "1e-4" for good accuracy.
+The change of velocity allowed per step. Set this to "1e-3" for moderate accuracy or "1e-4" for good accuracy.
 
 **Example**
 
@@ -287,7 +286,7 @@ The Change of velocity allowed per step. Set this to "1e-3" for moderate accurac
 
 **Description**
 
-The smallest error allowed per step, in 10^3 m. Settings around 1e-15 already produce very precise outputs, better accuracies than 1e-18 don't usually produce better results as the accuracy is then limited by other influences.
+The smallest error allowed per step, in units 10^3 m. Settings around 1e-15 already produce very precise outputs, better accuracies than 1e-18 don't usually produce better results as the accuracy is then limited by other influences.
 Default is 1e-18.
 
 **Example**
@@ -298,7 +297,7 @@ Default is 1e-18.
 
 **Description**
 
-Defines the order of the interpolation of body positions. Default and recommended is 5, 2 works well if a particle doesn't come close to any planet.
+Defines the order of the interpolation of body positions. Default and recommended is "5". "2" works well if a particle doesn't come close to any planet.
 
 **Valid values**
 
