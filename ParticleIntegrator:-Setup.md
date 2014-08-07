@@ -6,7 +6,7 @@ To run the Particle Integrator, you need to first set up the corresponding direc
 
 3. Copy the executable (_`PIntegrator`_ or _`PIntegrator.exe`_, depending on your platform) to this directory.
 
-4. Include the three required SPICE generic kernels (see 'kernels_generic.txt') to the folder structure in the <code>generic kernels</code> subdirectory. These can be downloaded [from the SPICE website](http://naif.jpl.nasa.gov/pub/naif/generic_kernels/) (also linked [here](http://naif.jpl.nasa.gov/naif/data_generic.html)). They are:
+4. Add the three required SPICE generic kernels (see 'kernels_generic.txt') to the folder structure in the <code>generic kernels</code> subdirectory. These can be downloaded [from the SPICE website](http://naif.jpl.nasa.gov/pub/naif/generic_kernels/) (also linked [here](http://naif.jpl.nasa.gov/naif/data_generic.html)). They are:
  * `lsk/naif0010.tls`
  * `spk/planets/de430.bsp`
  * `pck/de-403-masses.tpc`
