@@ -2,7 +2,7 @@ This is a list of steps required to set up a build environment for the Particle 
 
 ### Basic Build instructions
 
-<ul>
+<ol>
 	<li>
 		<strong>Install <i>Visual Studio 2013</i></strong> or <i>Visual Studio Express</i> and a corresponding compiler for x64-platforms 
 		(<a href="http://msdn.microsoft.com/en-us/library/9yb4317s(v=vs.120).aspx">more information here</a>).
@@ -12,7 +12,7 @@ This is a list of steps required to set up a build environment for the Particle 
 	</li>
 	<li>
 		<strong>Download <i>cspice</i></strong>. 
-		Pick the version that you need depending on whether you want to build for x86 or x64 <a href="http://naif.jpl.nasa.gov/naif/toolkit_C.html">here</a>. 
+		Choose the version that you want to build for (x86 or x64) <a href="http://naif.jpl.nasa.gov/naif/toolkit_C.html">here</a>. 
 		The download also contains the source in case you want to re-build it yourself.<br />
 		Unpack it into <code>.../CometTrails/Particle_Integrator/Code/cspice/</code>
 	</li>
@@ -40,7 +40,7 @@ This is a list of steps required to set up a build environment for the Particle 
 		It will be located inside of a subdirectory of <code>.../CometTrails/Particle_Integrator/Code/CMake</code> with the name of your selected configuration, 
 		for example at <code>.../CometTrails/Particle_Integrator/Code/CMake/Release/PIntegrator.exe</code>.
 	</li>
-</ul>
+</ol>
 
 To adjust the setup before compilation, have a look at the [[CMake options|ParticleIntegrator: CMake Options]].
 
