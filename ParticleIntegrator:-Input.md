@@ -1,7 +1,7 @@
 The input for the Integrator is located in a text file inside of the <code>INPUT</code>-folder. 
 In this file, each particle is defined in a separate line with 8 **tab-separated** values per particle. 
 
-The first 6 values define the state vector for the particle in the coordinates of the solar system barycenter. The seventh vale describes the multiplication factor and is only copied over into the output files - it has no influence on the integration itself. It can be used to describe how many actual particles one simulated particle represents. The last value defines the time of origin of the particle in spice ephemeris time (which represents Barycentric Dynamical Time (TDB), more information [here](http://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/time.html#Ephemeris%20Time%20(ET))).
+The first 6 values define the state vector for the particle in the coordinates of the solar system barycenter. The seventh value describes the multiplication factor and is only copied over into the output files - it has no influence on the integration itself. It describes how many actual particles one simulated particle represents. The last value defines the time of origin of the particle in spice ephemeris time (which represents Barycentric Dynamical Time (TDB), more information [here](http://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/time.html#Ephemeris%20Time%20(ET))).
 
 The input file may (but doesn't have to) contain a number of comment lines at the beginning. They start with a <code>%</code> character. Comments among the particles or at the end are not allowed. **At the end, it must contain a newline character.**
 
