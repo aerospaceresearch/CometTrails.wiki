@@ -140,7 +140,7 @@ SourceCode.c
 * 2: Error (specific error will be printed, probably a missing value)
 
 **Arguments:** 
-* configuration_values *config_data: Configuratin data struct
+* configuration_values *config_data: Configuration data struct
 
 **What it does:**
 * Set default values for configuration values
@@ -323,7 +323,7 @@ Integrators/IntegEnv.h
 * SpiceDouble dir_SSB[]: The position vector of the solar system barycenter from the position of the particle
 * SpiceDouble **body_state[]: The array containing all the body states
 * SpiceDouble *accel: Vector pointer to return the acceleration in
-* SpiceDouble *Vel: Velocity vector of the particle relativ to the SSB (actually, relative to the Sun would be more accurate)
+* SpiceDouble *Vel: Velocity vector of the particle relative to the SSB (actually, relative to the Sun would be more accurate)
 * SpiceDouble dt: Time difference since the *Vel value was calculated for some interpolation
 
 **What it does:**
@@ -349,7 +349,7 @@ Integrators/IntegEnv.h
 See calc_accel above.
 
 **What it does:**
-This function calculates the acceleration of the particle under the circumstances given through the input arguments, just like calc_accel does. However, it does this only for the Sun. It then calculate a multiplier with a value range from 1 (no change) to e_save_max (a lot of change) that defines how many more states should be saved right now based on how big the difference is between the acceleration solely based on the Sun compared to the actual acceleration.
+This function calculates the acceleration of the particle under the circumstances given through the input arguments, just like calc_accel does. However, it does this only for the Sun. Based on the difference between the result and the output from calc_accel, it determines the influence that planets have on the current acceleration of the particle. If this influence is significant, e_save_max is set to a value greater than 1 to trigger an increase in the number of steps that are saved. If the influence is very small, e_save_max stays at a value close to 1.
 
 This makes sure that more steps are saved if a planet is close to the particle and has a significant influence on the orbit of the particle. This helps if the data processing uses kepler orbits for interpolation, in which planetary perturbations are not represented at all and therefore interpolated badly.
 
@@ -445,7 +445,7 @@ Integrators/IntegEnv.h
 * SpiceDouble dtime[9]: Time intervals to work with
 
 **What it does:**
-This function computes a few powers to dtime[1], dtime[8] and the difference between those values. Those are needed in the equations of the fifth-order interpolation.
+This function computes a few powers to dtime[1], dtime[8] and the difference between these values. These are needed in the equations of the fifth-order interpolation.
 
 **In file:**
 Integrators/IntegEnv.h
