@@ -1,4 +1,4 @@
-This is a list of steps required to set up a build environment for the Particle Analyser and build it. They require that you have a local copy of the sources stored locally.
+This is a list of steps required to set up a build environment for the [[ParticleAnalyser|ParticleAnalyser]] and build it. They require that you have a local copy of the sources stored locally.
 
 ### Basic Build instructions
 
