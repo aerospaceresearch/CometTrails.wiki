@@ -2,6 +2,6 @@ Welcome to CometTrails, a software project for the simulation of interplanetary 
 
 '''The two tools developed in this project are:'''
 
-== Particle Analyzer ==
-
 == [[ParticleIntegrator|Particle Integrator]] ==
+
+== [[ParticleAnalyser|Particle Analyser]] ==
