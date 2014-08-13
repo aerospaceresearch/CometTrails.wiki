@@ -1,8 +1,3 @@
-**Particle Analyser**
-
-
-***
-
 **[[Particle Integrator|ParticleIntegrator]]**
 
 Building on
@@ -25,3 +20,8 @@ Code
 * [[Units|ParticleIntegrator: Units]]
 * [[Physics|ParticleIntegrator: Physics]]
 * [[CMake options|ParticleIntegrator: CMake Options]]
+
+***
+
+**Particle Analyser**
+
