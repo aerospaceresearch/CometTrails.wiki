@@ -1,4 +1,4 @@
-The output of [[ParticleAnalyser|ParticleAnalyser]] is a binary file that holds a 2-dimensional array organized in [row-major order](https://en.wikipedia.org/wiki/Row-major_order). All values are stored in single-precision floating-point format. Every column holds the results for a specific particle, i.e. the number of columns is equal to the number of particles stored in the file. The number of rows depends on the output format that you can specify in the [[Input|ParticleAnalyser: input]]. The rows hold particle information as follows:
+The output of [[ParticleAnalyser|ParticleAnalyser]] is a binary file that holds a 2-dimensional array organized in [row-major order](https://en.wikipedia.org/wiki/Row-major_order). All values are stored in single-precision floating-point format. Every column holds the results for a specific particle, i.e. the number of columns is equal to the number of particles stored in the file. The number of rows depends on the output format that you can specify in the [[input|ParticleAnalyser: Input]]. The rows hold particle information as follows:
 
 + normal mode (default)
 	* 1	X-position
