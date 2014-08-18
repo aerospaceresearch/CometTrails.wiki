@@ -5,6 +5,8 @@ In normal mode it returns all particles of a stream in barycentric coordinates, 
 can also be used to compute nodes in an orbital plane or coordinates relative to an 
 object.
 
+### Further reading:
+
 Building on
 
 * [[Linux|Building ParticleAnalyser on Linux]]
