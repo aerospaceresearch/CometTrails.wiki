@@ -38,7 +38,7 @@ The output of [[ParticleAnalyser|ParticleAnalyser]] is a binary file that holds 
 	* 12	creation time
 
 + PointCache2 mode <code>-p</code>
-	* particle positions are stored in .pc2 format (look [here](http://www.footools.com/plugins/docs/PointCache2_README.html#pc2format) for details).
+	* particle positions are stored in .pc2 format (see [here](http://www.footools.com/plugins/docs/PointCache2_README.html#pc2format) for details).
 
 
 SPICE units are used: Position coordinates are in km, velocities are in km/s, times are ephemeris times in seconds past/before J2000 (TDB), and particle masses are in kg.
