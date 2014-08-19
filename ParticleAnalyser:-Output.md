@@ -41,8 +41,7 @@ The output of [[ParticleAnalyser|ParticleAnalyser]] is a binary file that holds 
 	* particle positions are stored in .pc2 format (look [here](http://www.footools.com/plugins/docs/PointCache2_README.html#pc2format) for details).
 
 
-
-Position coordinates are in km, velocities are in km/s, times are in seconds past/before J2000, particle masses are in kg.
+SPICE units are used: Position coordinates are in km, velocities are in km/s, times are ephemeris times in seconds past/before J2000 (TDB), and particle masses are in kg.
 
 
 ### Reading output file example for Matlab (for default output format):
