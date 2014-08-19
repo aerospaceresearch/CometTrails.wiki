@@ -22,7 +22,7 @@ There are three arguments which are always require and some optional arguments. 
 	    * <code>"-p"</code>		pc2-format:		the output file will have .pc2 file format.
 			
 
-Example input (values can be double precision):
+### Example input (values can be double precision):
 
 <code>panalyser --input D:\DATABASE\1000095 --output \storeOutput\leonids1999 --time -3.8447e6 --tmin -5.3647e9 --mmax 1e-6 --object 3 5e7 -sn</code>
 		
