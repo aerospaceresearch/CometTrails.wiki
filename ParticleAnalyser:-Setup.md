@@ -13,4 +13,4 @@ To run the [[ParticleAnalyser|ParticleAnalyser]], you need to first set up the c
  *  optionally: If you want to compute nodes in the orbital plane of an object that is not a planet, or if you want to compute coordinates relative to that object, you have to provide the an ephemeris kernel (SPK) for that object. Put the kernel file into `spk/` and put the directory path in 'kernels_spk.txt' analogous to 'kernels_generic.txt'.)
 
 
-5. Run the executable from a command window (e.g. from Matlab) using [[these|ParticleIntegrator: Input]] input arguments.
+5. Run the executable from a command window (e.g. from Matlab) using [[these|ParticleAnalyser: Input]] input arguments.
