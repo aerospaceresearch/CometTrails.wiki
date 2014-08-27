@@ -56,11 +56,11 @@ This should not be a problem, but if you want to avoid including these or instal
 
 To re-built cspice with statically linked libraries (and be able to use the CMake-option LinkStatic), do the following:
 
-- go to <code>ParticleIntegrator/Coe/cspice(64 or 32)/src/cspice/mkproduct.bat</code>
+- go to <code>ParticleIntegrator/Code/cspice(64 or 32)/src/cspice/mkproduct.bat</code>
 - replace both occurences of "<code>set cl= /c</code>" with "<code>set cl= /c **/MT**</code>".
-- go to <code>ParticleIntegrator/Coe/cspice(64 or 32)/src/csupport/mkproduct.bat</code>
+- go to <code>ParticleIntegrator/Code/cspice(64 or 32)/src/csupport/mkproduct.bat</code>
 - replace one occurence of "<code>set cl= /c</code>" with "<code>set cl= /c **/MT**</code>".
 - open the _VS2013 x64 Native Tools Command Prompt_ (or the _VS2013 x86_ one if you are building a 32bit application)
-- run <code>ParticleIntegrator/Coe/cspice(64 or 32)/makeall.bat</code>
+- run <code>ParticleIntegrator/Code/cspice(64 or 32)/makeall.bat</code>
 
 This will take some time. Afterwards, the files in /lib/ should have been replaced and building the main project should work.
