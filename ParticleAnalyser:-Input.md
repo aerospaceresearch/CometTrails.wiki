@@ -1,4 +1,4 @@
-The input for the Analyser is passed to the application as command-line arguments when calling it from a command window. 
+The input for the [[ParticleAnalyser|ParticleAnalyser]] is passed to the application as command-line arguments when calling it from a command window. 
 
 There are three arguments which are always require and some optional arguments. These are:
 
