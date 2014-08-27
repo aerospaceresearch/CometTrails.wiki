@@ -11,8 +11,8 @@ There are three arguments which are always require and some optional arguments. 
 + optional:
 	* <code>"--tmin TMIN"</code>			Particles must have formed after TMIN. [seconds before/past J2000]
 	* <code>"--tmax TMAX"</code>			Particles must have formed before TMAX. [seconds before/past J2000]
-	* <code>"--mmin MMIN"</code>			Particles must have a mass higher than MMIN. [kg]
-	* <code>"--mmax MMAX"</code>			Particles must have a mass lower than MMAX. [kg]		
+	* <code>"--mmin MMIN"</code>			Particles must have a mass equal to or higher than MMIN. [kg]
+	* <code>"--mmax MMAX"</code>			Particles must have a mass equal to or lower than MMAX. [kg]		
 	* <code>"--object OBJECT_ID MAX_DISTANCE"</code>		Specify an object with a Spice-conform ID, e.g. 'EARTH' ('3') or 'ROSETTA'. Specify a distance [km] to the object within that particles must be, e.g. '150000000' (~1AU). The output will only contain particles within MAX_DISTANCE, position and velocity coordinates will be relative to that of the object.
 			
 	* flags:
