@@ -372,7 +372,7 @@ Integrators/IntegEnv.h
 * Check if any part of the state is not a number.
 * Print the state to the file if that's not the case.
 
-The check is needed to make sure that any external tool can read the state file afterwards even if it doesn't handel NANs very well. An error message is printed in such a case.
+The check is needed to make sure that any external tool can read the state file afterwards even if it doesn't handle NANs very well. An error message is printed in such a case.
 
 **In file:**
 Integrators/IntegEnv.h
