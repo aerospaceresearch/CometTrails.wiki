@@ -38,6 +38,6 @@ Using the above input arguments PAnalyser will do the following:
 
 This feature looks for a comet's WU summary file and checks if any of the listed WUs is missing. The names of all the missing WUs are written to the file you specify in --output (in text format)
 
-Usage:
+Usage:                                                                           
 <code>panalyser --input D:\DATABASE\1000095 --output \1000095_missingWUs.txt --WUcheck</code>
 		
