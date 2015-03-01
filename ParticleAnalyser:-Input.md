@@ -14,9 +14,10 @@ There are three arguments which are always require and some optional arguments. 
 	* <code>"--mmin MMIN"</code>			Particles must have a mass equal to or higher than MMIN. [kg]
 	* <code>"--mmax MMAX"</code>			Particles must have a mass equal to or lower than MMAX. [kg]		
 	* <code>"--object OBJECT_ID MAX_DISTANCE"</code>		Specify an object with a Spice-conform ID, e.g. 'EARTH' ('3') or 'ROSETTA'. Specify a distance [km] to the object within that particles must be, e.g. '150000000' (~1AU). The output will only contain particles within MAX_DISTANCE, position and velocity coordinates will be relative to that of the object.
+Note: You have to put the path of the object's kernel in kernels_spk.txt, if not already included in kernels_generic.txt 
 			
 	* flags:
-	    * <code>"-s"</code>  	sun_centred: 	particle positions will be converted to Sun centred coordinates before calculating Kepler orbits
+	    * <code>"-s"</code>  	sun_centred: 	particle positions will be converted to Sun centred coordinates before calculating Kepler orbits (not recommended, use --intg instead)
 	    * <code>"-v"</code>		velocities:		output in normal mode will contain velocity coordinates
 	    * <code>"-n"</code>		nodes:			compute particle nodes in the orbital plane of OBJECT_ID (requires --object to be set)
 	    * <code>"-p"</code>		pc2-format:		the output file will have .pc2 file format.
