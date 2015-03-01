@@ -14,8 +14,9 @@ There are three arguments which are always require and some optional arguments. 
 	* <code>"--mmin MMIN"</code>			Particles must have a mass equal to or higher than MMIN. [kg]
 	* <code>"--mmax MMAX"</code>			Particles must have a mass equal to or lower than MMAX. [kg]		
 	* <code>"--object OBJECT_ID MAX_DISTANCE"</code>		Specify an object with a Spice-conform ID, e.g. 'EARTH' ('3') or 'ROSETTA'. Specify a distance [km] to the object within that particles must be, e.g. '150000000' (~1AU). The output will only contain particles within MAX_DISTANCE, position and velocity coordinates will be relative to that of the object.
-Note: You have to put the path of the object's kernel in kernels_spk.txt, if not already included in kernels_generic.txt 
-			
+NOTE: You have to put the path of the object's kernel in kernels_spk.txt if not already included in kernels_generic.txt 
+	* <code>"--intg DV_STEP N_PLANETS PLANETS_ID"</code>	
+				                        Instead of using Kepler orbits from the last saving point, the particle's trajectories are numerically integrated (usally only required if Jupiter is close to the region of interest ( << 1AU). DV_STEP is the change of velocity allowed per integration step in km/s. Suggested values are between 0.1 and 2 (higher means lower accuracy). N_planets is the number of planets whose gravity is considered besides that of the Sun. PLANETS_ID contains the planets' SPICE IDs seperated by spaces. (Example: "--intg 1 2 5 3" means besides the Sun, Jupiter and Earth are considered)
 	* flags:
 	    * <code>"-s"</code>  	sun_centred: 	particle positions will be converted to Sun centred coordinates before calculating Kepler orbits (not recommended, use --intg instead)
 	    * <code>"-v"</code>		velocities:		output in normal mode will contain velocity coordinates
