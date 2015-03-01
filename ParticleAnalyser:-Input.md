@@ -34,3 +34,10 @@ Using the above input arguments PAnalyser will do the following:
 * It computes the nodes of all those particles, which are within a distance of 5e7 km of Earth at TIME, in the Earth's orbital plane using Sun-centred Kepler orbits.
 * It saves these nodes in a binary file called "leonids1999" in a folder ".\storeOutput" using the format "-n".
 
+### Work unit check (WUcheck):
+
+This feature looks for a comet's WU summary file and checks if any of the listed WUs is missing. The names of all the missing WUs are written to the file you specify in --output (in text format)
+
+Usage:
+<code>panalyser --input D:\DATABASE\1000095 --output \1000095_missingWUs.txt --WUcheck</code>
+		
